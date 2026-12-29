@@ -259,11 +259,11 @@ public final class DimBridge {
             new Thread(new Runnable() { // from class: com.e03.bridge.DimBridge.2
                 @Override // java.lang.Runnable
                 public void run() {
-                    final boolean z = false;
+                    boolean ready = false;
                     for (int i = DimBridge.MEDIA_PLAY_STATE_PAUSE; i < 45; i++) {
                         int iApState = DimBridge.apState();
                         if (iApState == DimBridge.AP_ENABLED || iApState == DimBridge.AP_ENABLING) {
-                            z = true;
+                            ready = true;
                             break;
                         }
                         try {
@@ -271,6 +271,7 @@ public final class DimBridge {
                         } catch (Throwable th) {
                         }
                     }
+                    final boolean z = ready;
                     try {
                         new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: com.e03.bridge.DimBridge.2.1
                             @Override // java.lang.Runnable
@@ -601,8 +602,6 @@ public final class DimBridge {
             sb3.append(")");
             log(sb3.toString());
         }
-        return;
-        throw th;
     }
 
     private static void startMediaKeyGuard() {
@@ -807,7 +806,6 @@ public final class DimBridge {
                             }
                         } else {
                             iIntValue = Integer.MIN_VALUE;
-                            break;
                         }
                         if (iIntValue == Integer.MIN_VALUE) {
                             KeyEvent keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT");
