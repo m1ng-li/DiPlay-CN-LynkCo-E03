@@ -422,7 +422,7 @@ public final class DimBridge {
         String packageName;
         List<ActivityManager.RunningTaskInfo> runningTasks;
         ActivityManager.RunningTaskInfo runningTaskInfo;
-        Object systemService;
+        Object systemService = null;
         String packageName2;
         long jCurrentTimeMillis = System.currentTimeMillis();
         if (jCurrentTimeMillis - fgCacheAt < POLL_MS) {
